@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MEGA FLIX - Catálogo Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#0b0b0b;--surface:#161616;--fg:#ffffff;--muted:#a8a49a;--accent:#d4af37;--ink:#141005;--line:rgba(255,255,255,.09);--display:'Bebas Neue',Impact,sans-serif;--pad:clamp(16px,4vw,48px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+header{position:sticky;top:0;z-index:100;background:rgba(11,11,11,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px var(--pad)}
+.nav-container{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:2rem;letter-spacing:.06em;color:var(--fg);text-decoration:none}
+.logo i{color:var(--accent);font-size:1.4rem}
+.logo b{font-weight:400;color:var(--accent)}
+.nav-links{display:flex;gap:4px;overflow-x:auto}
+.nav-links button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:8px 12px;font:700 .9rem 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}
+.nav-links button.active{color:var(--fg);border-color:var(--accent)}
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 18px;width:min(360px,100%)}
+.search-bar:focus-within{border-color:var(--accent)}
+.search-bar input{background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:1rem;width:100%}
+.hero{position:relative;min-height:clamp(440px,74vh,680px);display:flex;align-items:flex-end;background-size:cover;background-position:center;padding:var(--pad);background-color:#1c1a14}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(11,11,11,.6) 55%,rgba(11,11,11,.15))}
+.hero-content{position:relative;z-index:1;max-width:620px;display:flex;flex-direction:column;gap:12px}
+.hero-title{font-family:var(--display);font-weight:400;font-size:clamp(3rem,min(10vw,15vh),8rem);line-height:.95;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hero-kicker{align-self:flex-start;background:var(--accent);color:var(--ink);border-radius:4px;padding:4px 10px;font-size:.75rem;font-weight:800}
+.hero-meta{color:var(--accent);font-weight:700;font-size:.9rem}
+.hero-desc{color:#dcd8cc;line-height:1.6}
+.hero-buttons,.dots{display:flex;gap:10px;flex-wrap:wrap}
+.dots button{width:14px;height:5px;border:0;border-radius:9px;background:#5c584c;cursor:pointer;transition:width .3s}
+.dots button.on{width:36px;background:var(--accent)}
+main{padding:24px var(--pad) 0}
+.filters-section{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.section-title,.modal-title{font-family:var(--display);font-weight:400;letter-spacing:.03em;font-size:2rem}
+.genre-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.genre-tab{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;font:600 .9rem 'Manrope',sans-serif}
+.genre-tab:hover{color:var(--fg);border-color:var(--muted)}
+.genre-tab.active{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.genre-tab.surprise{border-color:var(--accent);color:var(--accent)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px 18px}
+.media-card{cursor:pointer;min-width:0}
+.media-poster-wrap{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#2c2a22,#101010);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s}
+.media-poster{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.media-card:hover .media-poster-wrap{outline-color:var(--accent)}
+.media-card:hover .media-poster{transform:scale(1.05)}
+.poster-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-family:var(--display);font-size:1.5rem}
+.media-type,.media-badge{position:absolute;top:8px;padding:3px 8px;border-radius:6px;background:rgba(11,11,11,.85);font-size:.72rem;font-weight:800;z-index:1}
+.media-type{left:8px}
+.media-badge{right:8px;color:var(--accent)}
+.fav{position:absolute;bottom:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(11,11,11,.85);color:#fff;cursor:pointer;font-size:1.1rem}
+.fav.on{color:var(--accent)}
+.media-info{padding-top:12px}
+.media-title{font-size:.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-meta{color:var(--muted);font-size:.8rem;margin-top:4px}
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:.25s}
+.modal-overlay.active{opacity:1;visibility:visible}
+.modal-container{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:860px;max-height:92vh;overflow-y:auto}
+.modal-header{position:relative;height:clamp(160px,32vh,300px);background-size:cover;background-position:center 25%}
+.modal-header-gradient{position:absolute;inset:0;background:linear-gradient(to top,var(--surface),transparent 80%)}
+.modal-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer;font-size:1.1rem}
+.modal-body{padding:0 clamp(16px,4vw,32px) 28px;display:flex;flex-direction:column;gap:16px}
+.modal-title{font-size:clamp(2.2rem,6vw,3.2rem);line-height:1}
+.modal-badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge-tag{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:.8rem;font-weight:700}
+.modal-desc{color:var(--muted);line-height:1.65}
+.modal-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.btn-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--ink);border:0;border-radius:8px;padding:13px 26px;font:800 .95rem 'Manrope',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px rgba(212,175,55,.35)}
+.btn-action:hover{filter:brightness(1.1)}
+.btn-trailer{background:rgba(255,255,255,.12);color:var(--fg);box-shadow:none}
+.player-wrap{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:none}
+.player-wrap iframe{width:100%;height:100%;border:0}
+footer{text-align:center;padding:32px var(--pad);margin-top:56px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media(max-width:768px){
+  .nav-container{flex-direction:column;align-items:stretch;gap:12px;}
+  .logo{justify-content:center;font-size:2.2rem;}
+  .nav-links{justify-content:center;overflow-x:auto;padding-bottom:4px;}
+  .search-bar{width:100%!important;}
+  .hero{min-height:380px;padding:20px;align-items:flex-end;}
+  .hero-title{font-size:2.8rem;line-height:1;}
+  .hero-content{max-width:100%;}
+  .media-grid{grid-template-columns:repeat(2, 1fr)!important;gap:16px 10px;}
+  .modal-container{max-height:98vh;border-radius:16px 16px 0 0;margin-top:auto;}
+  .modal-header{height:200px;}
+  .modal-title{font-size:1.8rem;}
+  .btn-action{width:100%;padding:12px;}
+  .modal-buttons{flex-direction:column;}
+}
+#episodes{display:flex;flex-direction:column;gap:10px}
+#episodes select{align-self:flex-start;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:inherit}
+.ep-list{display:flex;flex-direction:column;gap:6px}
+.ep-list a{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.9rem}
+.ep-list a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <span>MEGA<b>FLIX</b></span>
+    </a>
+    <nav class="nav-links">
+      <button class="active" onclick="filterGenre('Todos', this)">Início</button>
+      <button onclick="filterGenre('Filme', this)">Filmes</button>
+      <button onclick="filterGenre('Série', this)">Séries</button>
+      <button onclick="filterGenre('Canal', this)">Canais Ao Vivo</button>
+      <a href="https://wa.me/258841960180" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;padding:6px 12px;border-radius:999px;font:700 .85rem 'Manrope',sans-serif;text-decoration:none;margin-left:8px;"><i class="fa-brands fa-whatsapp"></i> Suporte</a>
+    </nav>
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass" style="color: var(--fg-muted);"></i>
+      <input type="text" id="searchInput" autocomplete="off" placeholder="Pesquisar filmes, séries ou canais..." oninput="handleSearch(this.value)">
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero"></section>
+
+<main>
+  <div class="filters-section">
+    <h2 class="section-title" id="sectionHeading">Catálogo Completo</h2>
+    <div class="genre-tabs">
+      <button class="genre-tab active" onclick="filterGenre('Todos', this)">Todos</button>
+      <button class="genre-tab" onclick="filterGenre('Filme', this)">Filmes</button>
+      <button class="genre-tab" onclick="filterGenre('Série', this)">Séries</button>
+      <button class="genre-tab" onclick="filterGenre('Canal', this)">Canais Ao Vivo</button>
+      <button class="genre-tab" onclick="filterGenre('Ação', this)">Ação</button>
+      <button class="genre-tab" onclick="filterGenre('Ficção', this)">Ficção</button>
+      <button class="genre-tab" onclick="filterGenre('Drama', this)">Drama</button>
+      <button class="genre-tab" onclick="filterGenre('Animação', this)">Animação</button>
+      <button class="genre-tab" onclick="filterGenre('Favoritos', this)">♥ Favoritos</button>
+      <button class="genre-tab surprise" onclick="surprise()">⚄ Surpreende-me</button>
+    </div>
+  </div>
+
+  <div class="media-grid" id="mediaGrid"></div>
+</main>
+
+<div class="modal-overlay" id="mediaModal" onclick="closeModalOnOutside(event)">
+  <div class="modal-container">
+    <div class="modal-header" id="modalHeader">
+      <div class="modal-header-gradient"></div>
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="modalTitle">Título</h2>
+      <div class="modal-badges" id="modalBadges"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-buttons">
+        <button class="btn-action" id="btnWatch" onclick="togglePlayer()">
+          <i class="fa-solid fa-play"></i> Assistir / Trailer
+        </button>
+        <button class="btn-action btn-trailer" id="btnFav" onclick="toggleFav(selectedMedia.imdbID || selectedMedia.id)">♥ Favorito</button>
+      </div>
+
+      <div id="episodes"></div>
+
+      <div class="player-wrap" id="playerWrap">
+        <iframe id="moviePlayer" src="" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 MEGA FLIX. Suporte WhatsApp: <a href="https://wa.me/258841960180" target="_blank" style="color: #25d366; text-decoration: none; font-weight: 700;">+258 84 196 0180</a></p>
+</footer>
+
+<script>
+// Mega Catálogo expandido com filmes, séries e busca OMDb dinâmica
+let mediaData = [
+  // FILMES
+  {
+    id: 1, title: "Interestelar", type: "Filme", genre: "Ficção", rating: "8.7", year: "2014", duration: "2h 49min",
+    poster: "https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+    desc: "As reservas naturais da Terra estão chegando ao fim e um grupo de astronautas recebe a missão de verificar possíveis planetas para salvar a humanidade.",
+    imdbID: "tt0816692", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E"
+  },
+  {
+    id: 2, title: "Vingadores: Ultimato", type: "Filme", genre: "Ação", rating: "8.4", year: "2019", duration: "3h 01min",
+    poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1400&q=80",
+    desc: "Após Thanos estalar metade dos dedos para eliminar o universo, os Vingadores restantes precisam se unir para reverter a tragédia.",
+    imdbID: "tt4154796", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=TcMBFSGVi1c"
+  },
+  {
+    id: 3, title: "Batman: O Cavaleiro das Trevas", type: "Filme", genre: "Ação", rating: "9.0", year: "2008", duration: "2h 32min",
+    poster: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1400&q=80",
+    desc: "Batman combate o caos trazido pelo Coringa em Gotham City, testando seus limites morais e físicos.",
+    imdbID: "tt0468569", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY"
+  },
+  {
+    id: 4, title: "A Origem", type: "Filme", genre: "Ficção", rating: "8.8", year: "2010", duration: "2h 28min",
+    poster: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1400&q=80",
+    desc: "Um ladrão especializado em roubar segredos através dos sonhos recebe a missão impossível de plantar uma ideia na mente de um herdeiro.",
+    imdbID: "tt1375666", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0"
+  },
+  {
+    id: 5, title: "Homem-Aranha: Através do Aranhaverso", type: "Filme", genre: "Animação", rating: "8.7", year: "2023", duration: "2h 20min",
+    poster: "https://m.media-amazon.com/images/M/MV5BMzI0NmVkMjEtYmY4MS00ZDMxLTlkZmEtMzU4MDQxYTMzMjU2XkEyXkFqcGdeQXVyMzQ0MzA0NTM@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=1400&q=80",
+    desc: "Miles Morales viaja pelo multiverso e enfrenta uma sociedade de Pessoas-Aranha divergindo sobre como lidar com uma grande ameaça.",
+    imdbID: "tt9362722", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=cqGjhVJWtEg"
+  },
+  {
+    id: 6, title: "O Poderoso Chefão", type: "Filme", genre: "Drama", rating: "9.2", year: "1972", duration: "2h 55min",
+    poster: "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80",
+    desc: "A história da poderosa família mafiosa italiana Corleone sob a liderança do patriarca Don Vito.",
+    imdbID: "tt0068646", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=sY1S34973zA"
+  },
+  {
+    id: 7, title: "Matrix", type: "Filme", genre: "Ficção", rating: "8.7", year: "1999", duration: "2h 16min",
+    poster: "https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTVkLWI0MTEtMDllZjNkYzNjNTc4LXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=80",
+    desc: "Um hacker descobre que a realidade cotidiana é uma simulação controlada por máquinas tiranas e se junta à resistência.",
+    imdbID: "tt0133093", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=vKQi3bBA1y8"
+  },
+  {
+    id: 8, title: "Gladiador", type: "Filme", genre: "Ação", rating: "8.5", year: "2000", duration: "2h 35min",
+    poster: "https://m.media-amazon.com/images/M/MV5BMDliMmNhNDEtODUyOS00MjNlLTgxODEtN2U3NzIxMGVkZTA1XkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80",
+    desc: "Um general romano traído busca vingança contra o corrupto imperador que assassinou sua família.",
+    imdbID: "tt0172495", isSeries: false, isChannel: false, trailer: "https://www.youtube.com/watch?v=owK1qxDselE"
+  },
+
+  // SÉRIES
+  {
+    id: 16, title: "Stranger Things", type: "Série", genre: "Suspense", rating: "8.7", year: "2016–", duration: "4 Temporadas",
+    poster: "https://m.media-amazon.com/images/M/MV5BMDZkYmVhNjMtNWU4MC00MDQxLWE3MjYtZGMzZWI1ZjhlOWJmXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80",
+    desc: "Quando um garoto desaparece, sua cidade pequena descobre um mistério envolvendo experimentos secretos, forças sobrenaturais e uma garotinha estranha.",
+    imdbID: "tt4574334", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=b9EkMc79ZSU"
+  },
+  {
+    id: 17, title: "Breaking Bad", type: "Série", genre: "Drama", rating: "9.5", year: "2008–2013", duration: "5 Temporadas",
+    poster: "https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGdeQXVyMDE0Nzk4Mw@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1400&q=80",
+    desc: "Um professor de química diagnosticado com câncer terminal de pulmão se une a um ex-aluno para fabricar e vender metanfetamina.",
+    imdbID: "tt0903747", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=HhesaQXLuRY"
+  },
+  {
+    id: 18, title: "Game of Thrones", type: "Série", genre: "Ação", rating: "9.2", year: "2011–2019", duration: "8 Temporadas",
+    poster: "https://m.media-amazon.com/images/M/MV5BYTRiNDQwYzAtMzVlZS00NTI5LWJjYjUtNTkwNTUzMWM1ZTllXkEyXkFqcGdeQXVyNDIzMzCWNjc@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80",
+    desc: "Nove famílias nobres lutam pelo controle das terras de Westeros, enquanto um antigo inimigo retorna após estar adormecido por milênios.",
+    imdbID: "tt0944947", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=gcTkNV5Vg1E"
+  },
+  {
+    id: 19, title: "The Boys", type: "Série", genre: "Ação", rating: "8.7", year: "2019–", duration: "4 Temporadas",
+    poster: "https://m.media-amazon.com/images/M/MV5BNGI1NGU5OGEtZTQ1Zi00NWQ2LWFkZjAtOTg0ZWI1YTZmYmNmXkEyXkFqcGdeQXVyMTUzMTg2ODkz._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1400&q=80",
+    desc: "Um grupo de vigilantes se propõe a derrubar super-heróis corruptos que abusam de seus superpoderes.",
+    imdbID: "tt1190634", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=06ruep_Shhs"
+  },
+  {
+    id: 20, title: "Peaky Blinders", type: "Série", genre: "Drama", rating: "8.8", year: "2013–2022", duration: "6 Temporadas",
+    poster: "https://m.media-amazon.com/images/M/MV5BZjYzZDg4MzYtYWY4Mi00NA2LWFlZjYtOTMzMmU1YTAwZTNjXkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80",
+    desc: "Uma gangue criminosa baseada em Birmingham, na Inglaterra, opera logo após a Primeira Guerra Mundial.",
+    imdbID: "tt2442560", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=oVzVdvGIC7U"
+  },
+  {
+    id: 21, title: "The Last of Us", type: "Série", genre: "Ficção", rating: "8.8", year: "2023–", duration: "1 Temporada",
+    poster: "https://m.media-amazon.com/images/M/MV5BZGUzYTI3M2EtZmM0Yy00NGUyLWI4ODEtODBjNDBhNTJjZjE1XkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=80",
+    desc: "Em um mundo pós-apocalíptico, um sobrevivente endurecido é encarregado de conduzir uma garota de 14 anos por um Estados Unidos dizimado.",
+    imdbID: "tt3581920", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=uLtkt8BonwM"
+  },
+  {
+    id: 22, title: "Arcane", type: "Série", genre: "Animação", rating: "9.0", year: "2021–", duration: "2 Temporadas",
+    poster: "https://m.media-amazon.com/images/M/MV5BYmU5OWM5ZTAtNmUzOC00ZjZiLTlkZmYtNGUyODBjOWQ5MDY1XkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_SX300.jpg",
+    banner: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80",
+    desc: "Em meio ao conflito entre as cidades-gemas de Piltover e Zaun, duas irmãs lutam em lados opostos de uma guerra entre tecnologias mágicas e convicções.",
+    imdbID: "tt11126994", isSeries: true, isChannel: false, trailer: "https://www.youtube.com/watch?v=fXmAurh012s"
+  },
+
+  // CANAIS AO VIVO
+  {
+    id: 30, title: "Canal Ao Vivo - Lofi & Música 24h", type: "Canal", genre: "Canal", rating: "9.9", year: "24h", duration: "Ao Vivo",
+    poster: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
+    banner: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80",
+    desc: "Transmissão contínua de músicas relaxantes, Lofi hip hop e rádio 24 horas por dia.",
+    streamUrl: "https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1", isSeries: false, isChannel: true
+  },
+  {
+    id: 31, title: "Canal Ao Vivo - Natureza & Paisagens 4K", type: "Canal", genre: "Canal", rating: "9.8", year: "24h", duration: "Ao Vivo",
+    poster: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+    banner: "https://images.unsplash.com/photo-1426604966848-d7adac902bff?auto=format&fit=crop&w=1400&q=80",
+    desc: "Imagens relaxantes da natureza, florestas e rios ao vivo em alta definição.",
+    streamUrl: "https://www.youtube.com/embed/5qap5aO4i9A?autoplay=1", isSeries: false, isChannel: true
+  },
+  {
+    id: 32, title: "Canal Ao Vivo - Espaço & Astronomia NASA", type: "Canal", genre: "Canal", rating: "9.9", year: "24h", duration: "Ao Vivo",
+    poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+    banner: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1400&q=80",
+    desc: "Transmissão ao vivo do espaço, vistas da Terra a partir da Estação Espacial Internacional (ISS).",
+    streamUrl: "https://www.youtube.com/embed/21X5lGlDOfg?autoplay=1", isSeries: false, isChannel: true
+  }
+];
+
+const OMDB_KEY = '87ab4815';
+let currentGenre = 'Todos';
+let currentSearch = '';
+let selectedMedia = null;
+
+async function loadIPTV() {
+  try {
+    const res = await fetch('/channels.json');
+    const channels = await res.json();
+    if (channels && channels.length > 0) {
+      mediaData = [...mediaData, ...channels];
+    }
+  } catch(e) {}
+  renderGrid();
+  renderHero(0);
+  atualizarCapas();
+}
+
+// Vai buscar à OMDb a capa atual de cada filme e série
+async function atualizarCapas() {
+  await Promise.all(mediaData.filter(m => m.imdbID && !m.isChannel).map(async m => {
+    try {
+      const res = await fetch(`https://www.omdbapi.com/?i=${m.imdbID}&apikey=${OMDB_KEY}`);
+      const data = await res.json();
+      if (data.Poster && data.Poster !== 'N/A') m.poster = data.Poster;
+    } catch(e) {}
+  }));
+  renderGrid();
+}
+
+// Busca dinâmica em tempo real na OMDb API quando pesquisar
+async function searchOMDbAPI(query) {
+  if (!query || query.length < 3) return;
+  try {
+    const res = await fetch(`https://www.omdbapi.com/?s=${encodeURIComponent(query)}&apikey=${OMDB_KEY}`);
+    const data = await res.json();
+    if (data.Search) {
+      data.Search.forEach((m, idx) => {
+        if (m.Poster && m.Poster !== "N/A" && !mediaData.some(existing => existing.imdbID === m.imdbID)) {
+          mediaData.push({
+            id: 5000 + idx + Math.floor(Math.random() * 1000),
+            title: m.Title,
+            type: m.Type === 'series' ? 'Série' : 'Filme',
+            genre: m.Type === 'series' ? 'Série' : 'Outros',
+            rating: '8.0',
+            year: m.Year,
+            duration: m.Type === 'series' ? '1 Temporada' : '2h',
+            poster: m.Poster,
+            banner: m.Poster,
+            desc: `${m.Title} (${m.Year}) - Título encontrado via OMDb API.`,
+            imdbID: m.imdbID,
+            isSeries: m.Type === 'series',
+            isChannel: false,
+            trailer: `https://www.youtube.com/results?search_query=${encodeURIComponent(m.Title + ' trailer dublado')}`
+          });
+        }
+      });
+      renderGrid();
+    }
+  } catch(e) {}
+}
+
+function renderGrid() {
+  const grid = document.getElementById('mediaGrid');
+  const filtered = mediaData.filter(item => {
+    let matchGenre = false;
+    if (currentGenre === 'Todos') matchGenre = item.type !== 'Canal';
+    else if (currentGenre === 'Filme') matchGenre = item.type === 'Filme';
+    else if (currentGenre === 'Série') matchGenre = item.type === 'Série';
+    else if (currentGenre === 'Canal') matchGenre = item.type === 'Canal';
+    else if (currentGenre === 'Favoritos') matchGenre = favs.includes(item.imdbID || String(item.id));
+    else matchGenre = item.genre === currentGenre;
+
+    const matchSearch = item.title.toLowerCase().includes(currentSearch.toLowerCase()) || item.genre.toLowerCase().includes(currentSearch.toLowerCase()) || item.type.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchGenre && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--muted);">Nenhum título encontrado. Pressione enter ou pesquise outro termo.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <div class="media-card" onclick="openModal(${item.id})">
+      <div class="media-poster-wrap">
+        <button class="fav ${favs.includes(item.imdbID || String(item.id)) ? 'on' : ''}" onclick="event.stopPropagation();toggleFav('${item.imdbID || item.id}')">♥</button>
+        <span class="media-type" style="position: absolute; top: 8px; left: 8px; background: ${item.type === 'Série' ? '#9333ea' : item.type === 'Canal' ? '#ef4444' : 'var(--accent)'}; color: #fff; padding: 3px 8px; border-radius: 6px; font-size: .72rem; font-weight: 800; z-index: 1;">${item.type}</span>
+        <img src="${item.poster}" alt="${item.title}" class="media-poster" loading="lazy" onerror="const d=document.createElement('div');d.className='poster-name';d.textContent=this.alt;this.replaceWith(d)">
+        <div class="media-badge">
+          <i class="fa-solid fa-star"></i> ${item.rating}
+        </div>
+      </div>
+      <div class="media-info">
+        <h3 class="media-title">${item.title}</h3>
+        <div class="media-meta">
+          <span>${item.genre} · ${item.year}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterGenre(genre, el) {
+  currentGenre = genre;
+  document.querySelectorAll('.genre-tabs button, .nav-links button').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('sectionHeading').textContent = genre === 'Todos' ? 'Catálogo Completo' : genre + 's';
+  renderGrid();
+}
+
+function handleSearch(query) {
+  currentSearch = query;
+  renderGrid();
+  if (query.length >= 3) {
+    searchOMDbAPI(query);
+  }
+}
+
+function openModal(id) {
+  const item = mediaData.find(m => m.id === id);
+  if (!item) return;
+  selectedMedia = item;
+
+  document.getElementById('modalHeader').style.backgroundImage = `url('${item.banner}')`;
+  document.getElementById('modalTitle').textContent = item.title;
+  document.getElementById('modalDesc').textContent = item.desc;
+
+  document.getElementById('modalBadges').innerHTML = `
+    <span class="badge-tag"><i class="fa-solid fa-star" style="color: #facc15;"></i> ${item.rating}</span>
+    <span class="badge-tag">${item.year}</span>
+    <span class="badge-tag">${item.duration}</span>
+    <span class="badge-tag" style="background: var(--accent); color: var(--ink); border: none;">${item.type} • ${item.genre}</span>
+  `;
+
+  document.getElementById('playerWrap').style.display = 'none';
+  document.getElementById('moviePlayer').src = '';
+  document.getElementById('btnWatch').innerHTML = `<i class="fa-solid fa-play"></i> Assistir / Trailer`;
+
+  document.getElementById('mediaModal').classList.add('active');
+  mostrarFundo(item);
+  mostrarTemporadas(item);
+}
+
+// Fundo: imagem do trailer no YouTube; se não existir, fica a que já estava
+function mostrarFundo(item) {
+  const tid = trailerId(item.trailer);
+  if (!tid) return;
+  const url = `https://img.youtube.com/vi/${tid}/maxresdefault.jpg`;
+  const img = new Image();
+  img.onload = () => {
+    if (selectedMedia === item && img.naturalWidth > 120) {
+      document.getElementById('modalHeader').style.backgroundImage = `url('${url}')`;
+    }
+  };
+  img.src = url;
+}
+
+async function mostrarTemporadas(item) {
+  const box = document.getElementById('episodes');
+  box.innerHTML = '';
+  if (!item.isSeries) return;
+  const select = document.createElement('select');
+  const lista = document.createElement('div');
+  lista.className = 'ep-list';
+  box.append(select, lista);
+
+  async function carregar(n) {
+    lista.textContent = 'A carregar episódios...';
+    try {
+      const res = await fetch(`https://www.omdbapi.com/?i=${item.imdbID}&Season=${n}&apikey=${OMDB_KEY}`);
+      const data = await res.json();
+      if (selectedMedia !== item || Number(select.value || n) !== n) return;
+      if (!data.Episodes) { lista.textContent = 'Episódios não disponíveis.'; return; }
+      if (!select.options.length) {
+        for (let t = 1; t <= (parseInt(data.totalSeasons) || 1); t++) select.add(new Option(`Temporada ${t}`, t));
+      }
+      lista.innerHTML = '';
+      data.Episodes.forEach(ep => {
+        const a = document.createElement('a');
+        a.textContent = `E${ep.Episode} · ${ep.Title}`;
+        a.href = '#';
+        a.onclick = (e) => {
+          e.preventDefault();
+          const iframe = document.getElementById('moviePlayer');
+          iframe.src = `https://vidsrc.me/embed/tv?imdb=${item.imdbID}&season=${n}&episode=${ep.Episode}&lang=pt`;
+          document.getElementById('playerWrap').style.display = 'block';
+          document.getElementById('btnWatch').innerHTML = `<i class="fa-solid fa-stop"></i> Fechar Leitor`;
+        };
+        lista.append(a);
+      });
+    } catch(e) { lista.textContent = 'Não foi possível carregar os episódios.'; }
+  }
+
+  select.onchange = () => carregar(Number(select.value));
+  carregar(1);
+}
+
+function togglePlayer() {
+  const wrap = document.getElementById('playerWrap');
+  const btn = document.getElementById('btnWatch');
+
+  if (wrap.style.display === 'block') {
+    wrap.style.display = 'none';
+    document.getElementById('moviePlayer').src = '';
+    btn.innerHTML = `<i class="fa-solid fa-play"></i> Assistir / Trailer`;
+  } else {
+    updatePlayerSource();
+    wrap.style.display = 'block';
+    btn.innerHTML = `<i class="fa-solid fa-stop"></i> Fechar Leitor`;
+  }
+}
+
+function trailerId(url) {
+  if (!url) return null;
+  const m = url.match(/[?&]v=([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+function updatePlayerSource() {
+  const iframe = document.getElementById('moviePlayer');
+  if (!selectedMedia) return;
+
+  if (selectedMedia.isChannel) {
+    iframe.src = selectedMedia.streamUrl;
+  } else if (selectedMedia.isSeries) {
+    iframe.src = `https://vidsrc.me/embed/tv?imdb=${selectedMedia.imdbID}&season=1&episode=1&lang=pt`;
+  } else if (selectedMedia.imdbID) {
+    iframe.src = `https://vidsrc.me/embed/movie?imdb=${selectedMedia.imdbID}&lang=pt`;
+  } else {
+    const tid = trailerId(selectedMedia.trailer);
+    iframe.src = tid ? `https://www.youtube-nocookie.com/embed/${tid}?autoplay=1` : '';
+  }
+}
+
+function closeModal() {
+  document.getElementById('mediaModal').classList.remove('active');
+  document.getElementById('playerWrap').style.display = 'none';
+  document.getElementById('moviePlayer').src = '';
+}
+
+function closeModalOnOutside(e) {
+  if (e.target.classList.contains('modal-overlay')) {
+    closeModal();
+  }
+}
+
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('mdFavs')) || []; } catch (e) {}
+
+function toggleFav(id) {
+  const key = String(id);
+  favs = favs.includes(key) ? favs.filter(x => x !== key) : [...favs, key];
+  try { localStorage.setItem('mdFavs', JSON.stringify(favs)); } catch (e) {}
+  renderGrid();
+}
+
+function surprise() {
+  const rand = mediaData[Math.floor(Math.random() * mediaData.length)];
+  openModal(rand.id);
+}
+
+const featured = [1, 2, 3, 4, 16];
+let heroIndex = 0, heroTimer;
+
+function renderHero(i = 0) {
+  if (mediaData.length === 0) return;
+  heroIndex = (i + featured.length) % featured.length;
+  const item = mediaData.find(m => m.id === featured[heroIndex]) || mediaData[0];
+  const hero = document.getElementById('hero');
+  hero.style.backgroundImage = `url('${item.banner}')`;
+  hero.innerHTML = `
+    <div class="hero-content">
+      <span class="hero-kicker">EM DESTAQUE</span>
+      <h1 class="hero-title">${item.title}</h1>
+      <p class="hero-meta">★ ${item.rating} · ${item.year} · ${item.duration} · ${item.genre}</p>
+      <p class="hero-desc">${item.desc}</p>
+      <div class="hero-buttons">
+        <button class="btn-action" onclick="openModal(${item.id})">▶ Assistir Agora</button>
+      </div>
+      <div class="dots">${featured.map((_, n) => `<button aria-label="Destaque ${n + 1}" class="${n === heroIndex ? 'on' : ''}" onclick="renderHero(${n})"></button>`).join('')}</div>
+    </div>`;
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => {
+    if (!document.getElementById('mediaModal').classList.contains('active')) renderHero(heroIndex + 1);
+  }, 7000);
+}
+
+loadIPTV();
+</script>
+
+</body>
+</html>
